@@ -7,5 +7,11 @@ langchain==0.1.0
 transformers>=4.31.0
 loguru==0.7.0
 beautifulsoup4
-fastchat==0.1.1
+fschat==0.2.32
 accelerate>=0.20.3
+pymilvus==2.3.0
+colorama==0.4.6
+SentencePiece==0.1.99
+protobuf==4.24.3
+
+python-multipart==0.0.7
