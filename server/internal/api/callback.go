@@ -20,12 +20,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/OpenIMSDK/OpenKF/server/internal/common"
-	"github.com/OpenIMSDK/OpenKF/server/internal/common/response"
-	slackcmd "github.com/OpenIMSDK/OpenKF/server/internal/msg/slack_cmd"
-	requestparams "github.com/OpenIMSDK/OpenKF/server/internal/params/request"
-	"github.com/OpenIMSDK/OpenKF/server/internal/service"
-	"github.com/OpenIMSDK/OpenKF/server/pkg/log"
+	"github.com/openimsdk/openkf/server/internal/common"
+	"github.com/openimsdk/openkf/server/internal/common/response"
+	slackcmd "github.com/openimsdk/openkf/server/internal/msg/slack_cmd"
+	requestparams "github.com/openimsdk/openkf/server/internal/params/request"
+	"github.com/openimsdk/openkf/server/internal/service"
+	"github.com/openimsdk/openkf/server/pkg/log"
 )
 
 // OpenIMCallback
@@ -71,20 +71,63 @@ func BeforeSendSingleMsg(c *gin.Context) {
 
 // AfterSendSingleMsg.
 func AfterSendSingleMsg(c *gin.Context) {
-}
+	log.Infof("UserOnline", "UserOnline")
+	params := &requestparams.MsgAbstract{}
+	err := c.ShouldBindJSON(params)
+	if err != nil {
+		// Do not check
+		return
+	}
 
-// MsgModify.
-func MsgModify(c *gin.Context) {
+	// Save to influxdb
+	svc := service.NewIMCallbackService(c)
+	if err := svc.AfterSendSingleMsgCallback(params.SendID, params.Content); err != nil {
+		log.Errorf("AfterSendSingleMsg", "Write to influx db error: %s", err.Error())
+
+		return
+	}
 }
 
 // UserOnline.
 func UserOnline(c *gin.Context) {
-	// TODO: push user id to queue
+	log.Infof("UserOnline", "UserOnline")
+	params := &requestparams.CallbackUserOnlineReq{}
+	err := c.ShouldBindJSON(params)
+	if err != nil {
+		// Do not check
+		return
+	}
+
+	// Save to influxdb
+	svc := service.NewIMCallbackService(c)
+	if err := svc.UserOnlineCallback(params.UserID); err != nil {
+		log.Errorf("UserOnline", "Write to influx db error: %s", err.Error())
+
+		return
+	}
 }
 
 // UserOffline.
 func UserOffline(c *gin.Context) {
-	// TODO: remove user id to queue
+	log.Infof("UserOffline", "UserOffline")
+	params := &requestparams.CallbackUserOfflineReq{}
+	err := c.ShouldBindJSON(params)
+	if err != nil {
+		// Do not check
+		return
+	}
+
+	// Save to influxdb
+	svc := service.NewIMCallbackService(c)
+	if err := svc.UserOfflineCallback(params.UserID); err != nil {
+		log.Errorf("UserOffline", "Write to influx db error: %s", err.Error())
+
+		return
+	}
+}
+
+// MsgModify.
+func MsgModify(c *gin.Context) {
 }
 
 // OfflinePush.
