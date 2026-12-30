@@ -29,8 +29,8 @@
     "devDependencies": {
         "@types/node": "^20.4.1",
         "@types/qs": "^6.9.7",
-        "@typescript-eslint/eslint-plugin": "^5.60.1",
-        "@typescript-eslint/parser": "^5.60.1",
+        "@typescript-eslint/eslint-plugin": "^8.79.0",
+        "@typescript-eslint/parser": "^8.79.0",
         "@vitejs/plugin-vue": "^4.2.3",
         "eslint": "^8.43.0",
         "eslint-plugin-vue": "^9.15.1",
