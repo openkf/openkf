@@ -23,7 +23,7 @@
         "tvision-color": "^1.6.0",
         "uuid": "^9.0.0",
         "vite-svg-loader": "^4.0.0",
-        "vue": "^3.3.4",
+        "vue": "^3.5.48",
         "vue-router": "^4.2.2"
     },
     "devDependencies": {
