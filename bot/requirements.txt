@@ -11,7 +11,7 @@ fschat==0.2.32
 accelerate>=0.20.3
 pymilvus==2.3.0
 colorama==0.4.6
-SentencePiece==0.1.99
+SentencePiece==0.2.1
 protobuf==4.24.3
 
 python-multipart==0.0.7
